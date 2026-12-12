@@ -1,0 +1,15 @@
+/* Guest role: all records are visible, but every mutation control is hidden. */
+.guest-readonly form,
+.guest-readonly button:not(.logout-button),
+.guest-readonly [class*="form-section"],
+.guest-readonly [class$="-form"],
+.guest-readonly .notification-form,
+.guest-readonly .service-form,
+.guest-readonly .settings-save-btn {
+  display: none !important;
+}
+
+.guest-readonly td:has(button),
+.guest-readonly th:last-child {
+  display: none !important;
+}
