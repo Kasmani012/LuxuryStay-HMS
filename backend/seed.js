@@ -23,8 +23,27 @@ async function seed() {
     console.log("MongoDB Connected!");
 
    // ADMIN
-// ADMIN - Existing account ko change nahi karna
-console.log("Admin Account Preserved!");
+
+// ADMIN - Create account only if it does not exist
+const adminEmail = "admin@luxurystay.com";
+
+const existingAdmin = await User.findOne({ email: adminEmail });
+
+if (!existingAdmin) {
+  const hashedPassword = await bcrypt.hash("admin123", 10);
+
+  await User.create({
+    name: "LuxuryStay Admin",
+    email: adminEmail,
+    password: hashedPassword,
+    role: "Admin"
+  });
+
+  console.log("Admin Account Created!");
+} else {
+  console.log("Admin Account Already Exists - Preserved!");
+}
+
     // ROOMS
     const roomData = [
       { number: "201", type: "Single", price: 3000, status: "Available" },
